@@ -1,0 +1,63 @@
+import type { StateId } from "./config";
+
+// Adjacency = shared border (line), not point contact (Four Corners excluded)
+export const ADJACENCY: Record<StateId, StateId[]> = {
+  al: ["fl", "ga", "ms", "tn"],
+  ak: [],
+  az: ["ca", "nv", "ut", "nm"],
+  ar: ["la", "mo", "ms", "ok", "tn", "tx"],
+  ca: ["or", "nv", "az"],
+  co: ["wy", "ne", "ks", "ok", "nm", "ut"],
+  ct: ["ma", "ny", "ri"],
+  de: ["md", "nj", "pa"],
+  fl: ["al", "ga"],
+  ga: ["al", "fl", "nc", "sc", "tn"],
+  hi: [],
+  id: ["mt", "nv", "or", "ut", "wa", "wy"],
+  il: ["ia", "in", "ky", "mo", "wi"],
+  in: ["il", "ky", "mi", "oh"],
+  ia: ["il", "mn", "mo", "ne", "sd", "wi"],
+  ks: ["co", "mo", "ne", "ok"],
+  ky: ["il", "in", "mo", "oh", "tn", "va", "wv"],
+  la: ["ar", "ms", "tx"],
+  me: ["nh"],
+  md: ["de", "pa", "va", "wv"],
+  ma: ["ct", "nh", "ny", "ri", "vt"],
+  mi: ["in", "oh", "wi"],
+  mn: ["ia", "nd", "sd", "wi"],
+  ms: ["al", "ar", "la", "tn"],
+  mo: ["ar", "il", "ia", "ks", "ky", "ne", "ok", "tn"],
+  mt: ["id", "nd", "sd", "wy"],
+  ne: ["co", "ia", "ks", "mo", "sd", "wy"],
+  nv: ["az", "ca", "id", "or", "ut"],
+  nh: ["me", "ma", "vt"],
+  nj: ["de", "ny", "pa"],
+  nm: ["az", "co", "ok", "tx"],
+  ny: ["ct", "ma", "nj", "pa", "vt"],
+  nc: ["ga", "sc", "tn", "va"],
+  nd: ["mn", "mt", "sd"],
+  oh: ["in", "ky", "mi", "pa", "wv"],
+  ok: ["ar", "co", "ks", "mo", "nm", "tx"],
+  or: ["ca", "id", "nv", "wa"],
+  pa: ["de", "md", "nj", "ny", "oh", "wv"],
+  ri: ["ct", "ma"],
+  sc: ["ga", "nc"],
+  sd: ["ia", "mn", "mt", "nd", "ne", "wy"],
+  tn: ["al", "ar", "ga", "ky", "ms", "mo", "nc", "va"],
+  tx: ["ar", "la", "nm", "ok"],
+  ut: ["az", "co", "id", "nv", "wy"],
+  vt: ["ma", "nh", "ny"],
+  va: ["ky", "md", "nc", "tn", "wv"],
+  wa: ["id", "or"],
+  wv: ["ky", "md", "oh", "pa", "va"],
+  wi: ["ia", "il", "mi", "mn"],
+  wy: ["co", "id", "mt", "ne", "sd", "ut"],
+};
+
+// Filters adjacency to only V1-playable neighbors (for routing within V1 set)
+export function v1Neighbors<T extends StateId>(
+  stateId: T,
+  v1Set: readonly StateId[],
+): StateId[] {
+  return ADJACENCY[stateId].filter((n) => v1Set.includes(n));
+}
